@@ -23,7 +23,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	steps, err := strconv.Atoi(data[0])
 	if err != nil {
-		return fmt.Errorf("некорректные данные о шагах")
+		return 0, 0, fmt.Errorf("conversion error: %w", err)
 	}
 	if steps <= 0 {
 		return fmt.Errorf("некорректные данные о шагах")
